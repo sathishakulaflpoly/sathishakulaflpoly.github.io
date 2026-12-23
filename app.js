@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s)
 const $$=s=>[...document.querySelectorAll(s)]
+// A directory URL serves the homepage online. Local file previews need its filename.
+if(location.protocol==='file:')$$('a[href="./"]').forEach(link=>link.setAttribute('href','index.html'))
 const root=document.documentElement,theme=$('.theme'),menu=$('.toggle')
 const prefers=matchMedia('(prefers-color-scheme:dark)')
 function color(){
